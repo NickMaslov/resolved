@@ -3,6 +3,7 @@ import express from "express";
 import cors from "cors";
 import { toNodeHandler } from "better-auth/node";
 import { auth } from "./lib/auth";
+import { requireAuth } from "./middleware/requireAuth";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -13,6 +14,10 @@ app.use(express.json());
 
 app.get("/", (_req, res) => {
   res.json({ message: "Helpdesk API is running." });
+});
+
+app.get("/api/me", requireAuth, (req, res) => {
+  res.json({ user: req.user });
 });
 
 app.listen(PORT, () => {

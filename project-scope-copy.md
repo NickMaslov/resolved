@@ -279,5 +279,28 @@ tasks and group them into phases.
   ****
 
 
-  
 
+`
+
+
+❯ set up prisma wit postgress. connect the app  to helpdesk database     
+
+
+
+
+***********
+
+
+❯ set up better auth with email/password and use database sessions. 
+
+
+
+
+*******
+
+
+                           
+ run server and test the authentification flow     
+
+
+ *****
