@@ -1,20 +1,31 @@
-import { useEffect, useState } from 'react'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { useSession } from './lib/auth-client'
+import LoginPage from './pages/LoginPage'
+import HomePage from './pages/HomePage'
 
-function App() {
-  const [message, setMessage] = useState('')
+function ProtectedRoute({ children }: { children: React.ReactNode }) {
+  const { data: session, isPending } = useSession()
 
-  useEffect(() => {
-    fetch('http://localhost:3000')
-      .then((res) => res.json())
-      .then((data) => setMessage(data.message))
-  }, [])
+  if (isPending) return null
 
-  return (
-    <div>
-      <h1>Helpdesk</h1>
-      <p>{message || 'Connecting to API...'}</p>
-    </div>
-  )
+  if (!session) return <Navigate to="/login" replace />
+
+  return <>{children}</>
 }
 
-export default App
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/login" element={<LoginPage />} />
+      <Route
+        path="/"
+        element={
+          <ProtectedRoute>
+            <HomePage />
+          </ProtectedRoute>
+        }
+      />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  )
+}
