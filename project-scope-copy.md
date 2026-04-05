@@ -181,3 +181,103 @@ backend
 
 
   **********
+
+  .md
+
+  # Tech Stack
+
+## Frontend
+
+- React with TypeScript
+- Tailwind CSS
+- React Router
+
+## Backend
+
+- Node.js with Express and TypeScript
+- Database sessions for authentification
+
+## Database
+
+- PostgreSQL
+
+## ORM
+
+- Prisma
+
+## AI
+- Claude API (Anthropic) for  ticket classification, summaries, and suggested replies
+
+## Email
+
+- SendGrid or Mailgun for outbound replies and inbound webhooks
+
+## Deployment
+
+- Docker + cloud provider (AWS, Railway, Fly.io, etc.)
+
+
+
+***********
+
+
+
+❯ create and implementation plan. break the project into small  
+tasks and group them into phases.                               
+
+  Read 1 file (ctrl+o to expand)
+
+⏺ Write(implementation-plan.md)
+  ⎿  Wrote 66 lines to implementation-plan.md
+      1 # Implementation Plan
+      2 
+      3 ## Phase 1: Project Setup                               
+      4 
+      5 - Initialize the backend: Node.js + Express + Typ       
+        eScript   
+      6 - Initialize the frontend: React + Vite + TypeScr
+        ipt + Tailwind CSS + React Router
+      7 - Set up PostgreSQL database
+      8 - Set up Prisma and connect to the database
+      9 - Configure ESLint and Prettier for both projects
+     … +56 lines (ctrl+o to expand)
+
+⏺ Created implementation-plan.md with 9 phases:
+
+  1. Project Setup — initialize both apps, Prisma, tooling      
+  2. Database Schema — models, enums, migrations, admin seed
+  3. Authentication — session-based auth, login page, protected 
+  routes                                                        
+  4. Ticket Management — CRUD, filtering/sorting, status updates
+  5. User Management — admin creates/manages agents, RBAC       
+  6. Email Integration — inbound webhook to create tickets,
+  outbound replies                                              
+  7. AI Features — classification, summaries, suggested replies,
+   knowledge base                                               
+  8. Dashboard — ticket stats and metrics
+  9. Deployment — Docker, env config, cloud deploy
+                                                                
+  The order is intentional — each phase builds on the last, and 
+  you get a working (non-AI) ticket system by Phase 5 before    
+  layering in email and AI.        
+
+
+  ******
+
+────────────────────────────────────────────────────────────────
+❯ create a full-stack project with express, react, typescript, 
+  and bun. use context7 for up-to-date docs.     
+
+
+  *****
+
+
+❯ create the project memory file claude.md                      
+  add context7 to fetch up-to-date documentation   
+
+
+  ****
+
+
+  
+

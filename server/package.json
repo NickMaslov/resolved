@@ -6,12 +6,15 @@
     "start": "bun src/index.ts"
   },
   "dependencies": {
+    "@prisma/client": "^7.6.0",
     "@types/cors": "^2.8.19",
     "cors": "^2.8.6",
+    "dotenv": "^17.4.0",
     "express": "^5.1.0"
   },
   "devDependencies": {
     "@types/express": "^5.0.1",
+    "prisma": "^7.6.0",
     "typescript": "^5.0.0"
   }
 }
