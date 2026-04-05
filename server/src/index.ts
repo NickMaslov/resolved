@@ -9,7 +9,8 @@ import { requireAuth } from "./middleware/requireAuth";
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-app.use(cors({ origin: ["http://localhost:5173", "http://localhost:5174"], credentials: true }));
+const trustedOrigins = (process.env.TRUSTED_ORIGINS ?? "http://localhost:5173,http://localhost:5174").split(",");
+app.use(cors({ origin: trustedOrigins, credentials: true }));
 app.all("/api/auth/*splat", toNodeHandler(auth));
 app.use(express.json());
 

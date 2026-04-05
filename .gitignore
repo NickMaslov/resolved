@@ -3,3 +3,5 @@ dist
 .env
 .env.local
 /project-scope-copy.md
+playwright-report/
+test-results/
